@@ -6,11 +6,19 @@
 
 ![](wiki/images/bumper-if-data-range.png)
 
+Linux環境では、下記のコマンドでターミナルソフトの代わりになります。
+
+    stty -F /dev/ttyACM0 raw -echo
+    cat /dev/ttyACM0& pid=$!; cat - > /dev/ttyACM0; kill $pid
+
+Ctrl+dで終了します。(Ctrl+cで終了した場合、一つ目のcatが残ってしまうので、fgコマンド実行後、再度Ctrl+cで終了します。)
+
+
 ## シリアル番号設定 (default: 000000)
 
     $SSN"**NUMBER**"
 
-シリアル番号の文字列を、NUMBER に設定
+シリアル番号の文字列を、**NUMBER** に設定
 
 ## 生データ表示
 
